@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Armando Soares Sousa — Consultor Sênior em Tecnologia da Informação</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --paper: #ffffff;
+    --ink: #1c2430;
+    --muted: #5d6775;
+    --line: #e2e5ea;
+    --accent: #0b5cad;
+    --accent-dark: #0a3f78;
+    --accent-soft: #eaf2fb;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .page {
+    max-width: 920px;
+    margin: 36px auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  header {
+    padding: 40px 52px 30px;
+    border-bottom: 4px solid var(--accent);
+  }
+  header h1 { margin: 0; font-size: 32px; letter-spacing: -0.01em; }
+  header .role { margin: 4px 0 14px; font-size: 18px; color: var(--accent); font-weight: 600; }
+  header .tagline { margin: 0 0 16px; color: var(--muted); max-width: 720px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--muted); }
+  .contact a { color: var(--accent); text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+  .content { padding: 8px 52px 44px; }
+  h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent-dark);
+    margin: 34px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  p { margin: 8px 0; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .stat {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .stat b { display: block; font-size: 24px; color: var(--accent-dark); line-height: 1.2; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 26px;
+  }
+  .service h3 { font-size: 15.5px; margin: 0 0 2px; }
+  .service p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .case {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .case h3 { font-size: 15.5px; margin: 0 0 4px; }
+  .case .ctx { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  .case p { font-size: 14.5px; margin: 0; }
+  .job { margin: 0 0 20px; break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+  .job h3 { font-size: 16px; margin: 0; }
+  .job .org { font-weight: 500; color: var(--accent-dark); }
+  .job .when { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+  .job .where { font-size: 13.5px; color: var(--muted); margin: 0 0 4px; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  .group-label { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; }
+  .compact li { margin: 5px 0; }
+  .edu { margin: 0 0 14px; break-inside: avoid; }
+  .edu h3 { font-size: 15.5px; margin: 0; }
+  .edu .inst { color: var(--accent-dark); font-weight: 500; }
+  .edu p { font-size: 14.5px; margin: 2px 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13.5px;
+  }
+  .skill-block { margin-bottom: 12px; }
+  .skill-block h3 { font-size: 14px; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
+  a { color: var(--accent); }
+  @media (max-width: 720px) {
+    .page { margin: 0; border-radius: 0; }
+    header, .content { padding-left: 22px; padding-right: 22px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .services, .cases { grid-template-columns: 1fr; }
+  }
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    html, body { background: #fff; font-size: 13.5px; }
+    .page { margin: 0; border: none; border-radius: 0; max-width: none; }
+    header, .content { padding-left: 0; padding-right: 0; }
+    h2 { break-after: avoid; }
+    .case, .stat { break-inside: avoid; }
+    .stat, .tags span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>Armando Soares Sousa, PhD</h1>
+  <p class="role">Consultor Sênior em Tecnologia da Informação</p>
+  <p class="tagline">Mais de 20 anos liderando projetos de TI na indústria, na gestão pública e na academia: implantação de ERP, governança de TI, arquitetura e qualidade de software, computação em nuvem e IA generativa.</p>
+  <div class="contact">
+    <span>Teresina, Piauí, Brasil</span>
+    <a href="mailto:armando@ufpi.edu.br">armando@ufpi.edu.br</a>
+    <a href="https://www.linkedin.com/in/armandosoaressousa">linkedin.com/in/armandosoaressousa</a>
+    <a href="https://github.com/armandossrecife">github.com/armandossrecife</a>
+  </div>
+</header>
+
+<div class="content">
+
+<h2>Resumo profissional</h2>
+<p>Consultor e gestor de TI com experiência de ponta a ponta: da engenharia de software e dos testes à direção de tecnologia de uma universidade federal. Liderei a implantação de mais de 40 módulos do ERP acadêmico e administrativo da UFPI e dirigi uma equipe de cerca de 45 servidores de TI.</p>
+<p>Atuo hoje na fronteira entre arquitetura de software, nuvem e IA generativa. Coordenei o desenvolvimento de uma plataforma soberana de LLMs no Piauí Instituto de Tecnologia (PIT). Sou doutor em Ciência da Computação, com pesquisa em débito técnico arquitetural feita em colaboração com o Blekinge Institute of Technology e a Ericsson (Suécia).</p>
+<p>Tenho experiência internacional no Banco Interamericano de Desenvolvimento (Washington, D.C.) e em Israel. Combino visão técnica, formação em gestão (MBA FGV) e vivência em órgãos públicos de controle e governança.</p>
+
+<div class="stats">
+  <div class="stat"><b>20+</b><span>anos em projetos de TI</span></div>
+  <div class="stat"><b>40+</b><span>módulos de ERP implantados (SIG/UFPI)</span></div>
+  <div class="stat"><b>~45</b><span>servidores na equipe de TI dirigida</span></div>
+  <div class="stat"><b>3</b><span>países de atuação: Brasil, EUA e Israel</span></div>
+</div>
+
+<h2>Áreas de consultoria</h2>
+<div class="services">
+  <div class="service">
+    <h3>Gestão e governança de TI</h3>
+    <p>PDTI, alinhamento da TI ao negócio, gestão de contratos e fornecedores, relatórios a órgãos de controle (TCU e CGU).</p>
+  </div>
+  <div class="service">
+    <h3>Implantação de ERP e sistemas corporativos</h3>
+    <p>Planejamento, implantação e evolução de ERPs, com foco em instituições de ensino e setor público.</p>
+  </div>
+  <div class="service">
+    <h3>Gerenciamento de projetos e PMO</h3>
+    <p>Projetos múltiplos, riscos, métodos ágeis (Scrum), fábricas de software e melhoria de processos.</p>
+  </div>
+  <div class="service">
+    <h3>Arquitetura e qualidade de software</h3>
+    <p>Avaliação de arquitetura, débito técnico, métricas, estratégia de testes e automação de testes.</p>
+  </div>
+  <div class="service">
+    <h3>Computação em nuvem</h3>
+    <p>Arquiteturas na AWS, conteinerização com Docker e observabilidade (Prometheus, Grafana, Tempo).</p>
+  </div>
+  <div class="service">
+    <h3>IA generativa e LLMs</h3>
+    <p>Hospedagem de modelos (vLLM), APIs compatíveis com a OpenAI, RAG e agentes de IA aplicados a engenharia de software e segurança.</p>
+  </div>
+</div>
+
+<h2>Projetos em destaque</h2>
+<div class="cases">
+  <div class="case">
+    <h3>Implantação da plataforma SIG na UFPI</h3>
+    <p class="ctx">UFPI · 2013 – 2017 · Coordenador de Sistemas e Diretor de TI</p>
+    <p>Implantação, manutenção e evolução de mais de 40 módulos do SIGAA, SIGRH, SIPAC e SigAdmin, usados por alunos, docentes e técnicos de toda a universidade.</p>
+  </div>
+  <div class="case">
+    <h3>Plataforma soberana de IA generativa</h3>
+    <p class="ctx">PIT – Piauí Instituto de Tecnologia · 2025 – 2026 · Coordenador de Desenvolvimento</p>
+    <p>Pilha de LLM auto-hospedada com vLLM, gateway de API compatível com a OpenAI, RAG e observabilidade completa, empacotada em Docker.</p>
+  </div>
+  <div class="case">
+    <h3>Infraestrutura e segurança da UFPI</h3>
+    <p class="ctx">STI/UFPI · 2015 – 2017 · Diretor de TI</p>
+    <p>Expansão da rede Wi-Fi e implantação do projeto de videomonitoramento da universidade, com uma equipe de cerca de 40 servidores.</p>
+  </div>
+  <div class="case">
+    <h3>Débito técnico arquitetural</h3>
+    <p class="ctx">UFC · 2018 – 2024 · Pesquisa de doutorado</p>
+    <p>Abordagem sistemática para identificar débito técnico arquitetural a partir de repositórios de software, em colaboração com o BTH e a Ericsson (Suécia).</p>
+  </div>
+</div>
+
+<h2>Experiência profissional</h2>
+
+<div class="job">
+  <div class="job-head">
+    <h3>Coordenador de Desenvolvimento e Pesquisador Sênior · <span class="org">PIT – Piauí Instituto de Tecnologia</span></h3>
+    <span class="when">mai 2025 – dez 2026</span>
+  </div>
+  <p class="where">Projeto Soberania · Teresina, PI</p>
+  <ul>
+    <li>Coordenei o desenvolvimento de uma plataforma soberana de IA generativa, do modelo à API.</li>
+    <li>Apoio na construção da pilha auto-hospedada: vLLM, gateway de API compatível com a OpenAI, embeddings, banco vetorial e Redis, empacotados com Docker.</li>
+    <li>Apoio na implementação RAG e observabilidade com Prometheus, Grafana e Tempo, e liderei os testes da API e do chatbot.</li>
+    <li>Produzi relatórios mensais de atividades e um artigo sobre hospedagem e operacionalização de LLMs soberanas.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <h3>Professor de Ciência da Computação · <span class="org">Universidade Federal do Piauí (UFPI)</span></h3>
+    <span class="when">set 2011 – atual</span>
+  </div>
+  <p class="where">Departamento de Computação · Teresina, PI</p>
+  <ul>
+    <li>Docência e pesquisa em engenharia de software, computação em nuvem (AWS), LLMs e agentes de IA, e programação em Python.</li>
+    <li>Responsável pela turma de extensão AWS Academy Cloud Foundations.</li>
+    <li>Pesquisa recente em engenharia de software agêntica, hospedagem de LLMs e agentes de IA para segurança cibernética; participação em bancas de TCC.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <h3>Coordenador de Planejamento Administrativo · <span class="org">Proplan/UFPI</span></h3>
+    <span class="when">mai 2017 – fev 2018</span>
+  </div>
+  <p class="where">Teresina, PI</p>
+  <ul>
+    <li>Coordenei o relatório de gestão anual da UFPI e seu envio ao TCU e à CGU.</li>
+    <li>Geri o cadastro de todos os órgãos da UFPI no SIORG.</li>
+    <li>Coordenei a revisão do Regimento Geral da UFPI e dos regimentos de todas as unidades, e assessorei a Estatuinte.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <h3>Diretor de Tecnologia da Informação · <span class="org">STI/UFPI</span></h3>
+    <span class="when">out 2015 – mai 2017</span>
+  </div>
+  <p class="where">Teresina, PI</p>
+  <ul>
+    <li>Dirigi a TI da universidade, com uma equipe de cerca de 40 servidores nas coordenações de Sistemas e de Infraestrutura.</li>
+    <li>Principais projetos: consolidação da plataforma SIG, expansão da rede Wi-Fi e implantação do projeto de videomonitoramento da UFPI.</li>
+    <li>Conduzi o Plano Diretor de TI (PDTI), as normas de uso dos serviços, os levantamentos de necessidades dos usuários e a gestão de contratos com fornecedores.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <h3>Coordenador de Sistemas · <span class="org">NTI/UFPI</span></h3>
+    <span class="when">set 2011 – set 2015</span>
+  </div>
+  <p class="where">Teresina, PI</p>
+  <ul>
+    <li>Liderei a implantação de mais de 40 módulos da plataforma SIG: SIGAA (acadêmico), SIGRH (recursos humanos), SIPAC (administrativo) e SigAdmin.</li>
+    <li>Geri as divisões de Desenvolvimento, Banco de Dados e Atendimento.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <h3>Consultor em Gerenciamento de Projetos · <span class="org">Cleartech</span></h3>
+    <span class="when">2014</span>
+  </div>
+  <p class="where">Contrato · São Paulo, SP</p>
+  <ul><li>Apoio ao gerenciamento de projetos do SNOA.</li></ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <h3>Gerente de Projetos · <span class="org">Remanso (Grupo Claudino)</span></h3>
+    <span class="when">nov 2010 – ago 2011</span>
+  </div>
+  <p class="where">Teresina, PI</p>
+  <ul><li>Coordenei a fábrica de software: mapeei os processos e implantei gerência de configuração, controle de mudanças e padrões de qualidade.</li></ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <h3>Desenvolvedor Oracle · <span class="org">Unimix Tecnologia</span></h3>
+    <span class="when">dez 2009 – nov 2010</span>
+  </div>
+  <p class="where">Recife, PE</p>
+  <ul><li>Aplicações Java EE e Flex e scripts PL/SQL para portais corporativos e web services (Oracle JDeveloper, Forms, Reports, Portal).</li></ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <h3>Consultor em Conhecimento e Aprendizagem · <span class="org">Banco Interamericano de Desenvolvimento (BID)</span></h3>
+    <span class="when">jun 2009 – nov 2009</span>
+  </div>
+  <p class="where">Washington, D.C., EUA</p>
+  <ul><li>Desenvolvi o portal de treinamento dos funcionários do banco em Moodle e melhorei a rede social interna baseada em Elgg.</li></ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <h3>Consultor Técnico · <span class="org">InformeAir</span></h3>
+    <span class="when">jan 2009 – jun 2009</span>
+  </div>
+  <p class="where">Recife, PE</p>
+  <ul><li>Web services e middleware do InfoTracking, sistema de rastreamento de contêineres por RFID para o Porto de Suape (FACEPE/CNPq).</li></ul>
+</div>
+
+<div class="job">
+  <div class="job-head">
+    <h3>Engenheiro de Sistemas e Líder Técnico · <span class="org">C.E.S.A.R</span></h3>
+    <span class="when">abr 2004 – 2008</span>
+  </div>
+  <p class="where">Recife, PE</p>
+  <ul>
+    <li>Líder técnico dos projetos BTC Feature Test Messaging e BTC Device Management para a Motorola: alocação de recursos, planejamento e especificações técnicas.</li>
+    <li>Projetei o framework de automação de testes do BemaUPOS em Java, C# e C, validando drivers de impressoras térmicas no Windows e no Linux.</li>
+    <li>Testes de aplicações J2ME e infraestrutura de sincronização para dispositivos móveis.</li>
+  </ul>
+</div>
+
+<p class="group-label"><b>Experiências anteriores</b></p>
+<ul class="compact">
+  <li><b>Estagiário em Engenharia de Sistemas, Hackstrike</b> (Petah Tikva, Israel, 2008): aplicação web para controle remoto de câmeras IP de vigilância via RTSP.</li>
+  <li><b>Professor de Graduação, Faculdade Maurício de Nassau</b> (Recife, 2008 – 2009): desenvolvimento de sistemas, banco de dados, programação e sistemas operacionais.</li>
+  <li><b>Gerente de Sistemas de Informação, System Idiomas</b> (Maceió, 2003 – 2004); <b>Analista de Sistemas, DETRAN-AL</b> (Maceió, 2002 – 2004); <b>Analista de Sistemas, id5 Soluções Web</b> (Maceió, 2002 – 2003).</li>
+</ul>
+
+<h2>Formação acadêmica</h2>
+
+<div class="edu">
+  <h3>Doutorado em Ciência da Computação · <span class="inst">Universidade Federal do Ceará (UFC)</span></h3>
+  <p>2018 – 2024 · Orientador: Prof. Dr. Lincoln Souza Rocha · Grupo GREat, em colaboração com o Blekinge Institute of Technology e a Ericsson (Suécia)</p>
+  <p>Tese: <i>A Systematic and Efficient Approach for Identifying Architectural Technical Debt</i> · <a href="http://repositorio.ufc.br/handle/riufc/77637">texto completo</a></p>
+</div>
+
+<div class="edu">
+  <h3>MBA Executivo em Gerenciamento de Projetos · <span class="inst">FGV – Fundação Getulio Vargas (FGV-EAESP)</span></h3>
+  <p>2014 – 2016 · Monografia: guia de boas práticas para a implantação de sistemas ERP em instituições de ensino superior, com práticas de projetos, processos e governança</p>
+</div>
+
+<div class="edu">
+  <h3>Mestrado em Ciência da Computação · <span class="inst">Centro de Informática (CIn) – UFPE</span></h3>
+  <p>2006 – 2008 · Orientador: Prof. Dr. Fernando da Fonseca de Souza</p>
+  <p>Dissertação: <i>A Multimedia Data Server for Virtual Learning Systems</i></p>
+</div>
+
+<div class="edu">
+  <h3>Especialização em Tecnologia da Informação – Sistemas de Banco de Dados · <span class="inst">Centro de Informática (CIn) – UFPE</span></h3>
+  <p>2003 – 2004</p>
+</div>
+
+<div class="edu">
+  <h3>Bacharelado em Ciência da Computação · <span class="inst">Universidade Federal do Piauí (UFPI)</span></h3>
+  <p>1997 – 2001</p>
+</div>
+
+<h2>Competências</h2>
+<div class="skill-block">
+  <h3>Gestão</h3>
+  <div class="tags"><span>Gerenciamento de Projetos</span><span>PMO</span><span>Governança de TI</span><span>PDTI</span><span>Gestão de Contratos</span><span>Scrum e Métodos Ágeis</span><span>Gestão de Riscos</span><span>Liderança de Equipes</span></div>
+</div>
+<div class="skill-block">
+  <h3>Engenharia de software</h3>
+  <div class="tags"><span>Arquitetura de Software</span><span>Débito Técnico</span><span>Qualidade de Software</span><span>Testes e Automação de Testes</span><span>Implantação de ERP</span><span>Banco de Dados</span><span>Java</span><span>Python</span></div>
+</div>
+<div class="skill-block">
+  <h3>Nuvem e IA</h3>
+  <div class="tags"><span>AWS</span><span>Docker</span><span>Observabilidade</span><span>IA Generativa</span><span>LLMs</span><span>vLLM</span><span>RAG</span><span>Agentes de IA</span></div>
+</div>
+<div class="skill-block">
+  <h3>Idiomas</h3>
+  <div class="tags"><span>Português (nativo)</span><span>Inglês</span></div>
+</div>
+
+</div>
+</div>
+</body>
+</html>
